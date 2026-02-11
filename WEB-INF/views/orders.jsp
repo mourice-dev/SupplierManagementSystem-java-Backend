@@ -15,17 +15,36 @@
                 <div class="filter-bar">
                     <div class="filter-search">
                         <i class="bi bi-search"></i>
-                        <input type="text" placeholder="Search orders...">
+                        <input type="text" id="searchInput" placeholder="Search orders...">
                     </div>
-                    <button class="filter-btn">
-                        <i class="bi bi-funnel"></i>
-                        Filters
+                    <div class="filter-group">
+                        <label class="filter-label">From</label>
+                        <input type="date" id="dateFrom" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">To</label>
+                        <input type="date" id="dateTo" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clearFilters" class="filter-btn">
+                        <i class="bi bi-x-circle"></i>
+                        Clear
                     </button>
+                    <span id="resultsCount" class="results-count"></span>
                 </div>
 
                 <!-- Data Table -->
                 <div class="card">
-                    <table class="table">
+                    <table class="table data-table">
                         <thead>
                             <tr>
                                 <th>Order Number</th>
@@ -43,11 +62,11 @@
                                         <div class="cell-main">${order.orderNumber}</div>
                                     </td>
                                     <td>${order.supplierName}</td>
-                                    <td>${order.orderDate}</td>
+                                    <td data-date="${order.orderDate}">${order.orderDate}</td>
                                     <td>
                                         <div class="cell-main">$${order.totalAmount}</div>
                                     </td>
-                                    <td>
+                                    <td data-status="${order.status}">
                                         <c:choose>
                                             <c:when test="${order.status == 'Delivered'}">
                                                 <span class="badge badge-success">

@@ -10,9 +10,49 @@
         </a>
     </div>
 
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label for="searchInput" class="form-label">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search orders...">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label for="dateFrom" class="form-label">Date From</label>
+                <input type="date" class="form-control" id="dateFrom">
+            </div>
+            <div class="col-md-2">
+                <label for="dateTo" class="form-label">Date To</label>
+                <input type="date" class="form-control" id="dateTo">
+            </div>
+            <div class="col-md-2">
+                <label for="statusFilter" class="form-label">Status</label>
+                <select class="form-select" id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-clear-filters" id="clearFilters">
+                    <i class="bi bi-x-circle"></i> Clear
+                </button>
+            </div>
+            <div class="col-md-1 text-end">
+                <span class="results-count" id="resultsCount"></span>
+            </div>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-body">
-            <table class="table table-hover">
+            <table class="table table-hover data-table">
                 <thead>
                     <tr>
                         <th>Order Number</th>
@@ -28,9 +68,9 @@
                         <tr>
                             <td>${order.orderNumber}</td>
                             <td>${order.supplierName}</td>
-                            <td>${order.orderDate}</td>
+                            <td data-date="${order.orderDate}">${order.orderDate}</td>
                             <td>$${order.totalAmount}</td>
-                            <td><span class="badge bg-info">${order.status}</span></td>
+                            <td data-status="${order.status}"><span class="badge bg-info">${order.status}</span></td>
                             <td>
                                 <a href="${pageContext.request.contextPath}/orders/edit/${order.id}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i>

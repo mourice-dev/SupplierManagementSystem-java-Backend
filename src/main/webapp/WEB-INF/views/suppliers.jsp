@@ -10,9 +10,39 @@
         </a>
     </div>
 
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="searchInput" class="form-label">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search by name, email, phone...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label for="statusFilter" class="form-label">Status</label>
+                <select class="form-select" id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="button" class="btn btn-clear-filters" id="clearFilters">
+                    <i class="bi bi-x-circle"></i> Clear Filters
+                </button>
+            </div>
+            <div class="col-md-2 text-end">
+                <span class="results-count" id="resultsCount"></span>
+            </div>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-body">
-            <table class="table table-hover">
+            <table class="table table-hover data-table">
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -30,7 +60,7 @@
                             <td>${supplier.contactPerson}</td>
                             <td>${supplier.email}</td>
                             <td>${supplier.phone}</td>
-                            <td><span class="badge bg-success">${supplier.status}</span></td>
+                            <td data-status="${supplier.status}"><span class="badge bg-success">${supplier.status}</span></td>
                             <td>
                                 <a href="${pageContext.request.contextPath}/suppliers/edit/${supplier.id}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i>

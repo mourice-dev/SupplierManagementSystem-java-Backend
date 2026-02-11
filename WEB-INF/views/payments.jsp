@@ -15,17 +15,36 @@
                 <div class="filter-bar">
                     <div class="filter-search">
                         <i class="bi bi-search"></i>
-                        <input type="text" placeholder="Search payments...">
+                        <input type="text" id="searchInput" placeholder="Search payments...">
                     </div>
-                    <button class="filter-btn">
-                        <i class="bi bi-funnel"></i>
-                        Filters
+                    <div class="filter-group">
+                        <label class="filter-label">From</label>
+                        <input type="date" id="dateFrom" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">To</label>
+                        <input type="date" id="dateTo" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Failed">Failed</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clearFilters" class="filter-btn">
+                        <i class="bi bi-x-circle"></i>
+                        Clear
                     </button>
+                    <span id="resultsCount" class="results-count"></span>
                 </div>
 
                 <!-- Data Table -->
                 <div class="card">
-                    <table class="table">
+                    <table class="table data-table">
                         <thead>
                             <tr>
                                 <th>Payment Number</th>
@@ -47,9 +66,9 @@
                                     <td>
                                         <div class="cell-main">$${payment.amount}</div>
                                     </td>
-                                    <td>${payment.paymentDate}</td>
+                                    <td data-date="${payment.paymentDate}">${payment.paymentDate}</td>
                                     <td>${payment.method}</td>
-                                    <td>
+                                    <td data-status="${payment.status}">
                                         <c:choose>
                                             <c:when test="${payment.status == 'Completed'}">
                                                 <span class="badge badge-success">

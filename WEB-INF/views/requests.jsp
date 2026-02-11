@@ -15,17 +15,35 @@
                 <div class="filter-bar">
                     <div class="filter-search">
                         <i class="bi bi-search"></i>
-                        <input type="text" placeholder="Search requests...">
+                        <input type="text" id="searchInput" placeholder="Search requests...">
                     </div>
-                    <button class="filter-btn">
-                        <i class="bi bi-funnel"></i>
-                        Filters
+                    <div class="filter-group">
+                        <label class="filter-label">From</label>
+                        <input type="date" id="dateFrom" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">To</label>
+                        <input type="date" id="dateTo" class="filter-date">
+                    </div>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clearFilters" class="filter-btn">
+                        <i class="bi bi-x-circle"></i>
+                        Clear
                     </button>
+                    <span id="resultsCount" class="results-count"></span>
                 </div>
 
                 <!-- Data Table -->
                 <div class="card">
-                    <table class="table">
+                    <table class="table data-table">
                         <thead>
                             <tr>
                                 <th>Request Number</th>
@@ -49,7 +67,7 @@
                                     <td>
                                         <div class="cell-main">$${request.estimatedCost}</div>
                                     </td>
-                                    <td>
+                                    <td data-status="${request.status}">
                                         <c:choose>
                                             <c:when test="${request.status == 'Approved'}">
                                                 <span class="badge badge-success">

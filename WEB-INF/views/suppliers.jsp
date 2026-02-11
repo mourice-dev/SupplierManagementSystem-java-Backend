@@ -15,17 +15,26 @@
                 <div class="filter-bar">
                     <div class="filter-search">
                         <i class="bi bi-search"></i>
-                        <input type="text" placeholder="Search suppliers...">
+                        <input type="text" id="searchInput" placeholder="Search suppliers...">
                     </div>
-                    <button class="filter-btn">
-                        <i class="bi bi-funnel"></i>
-                        Filters
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <button type="button" id="clearFilters" class="filter-btn">
+                        <i class="bi bi-x-circle"></i>
+                        Clear
                     </button>
+                    <span id="resultsCount" class="results-count"></span>
                 </div>
 
                 <!-- Data Table -->
                 <div class="card">
-                    <table class="table">
+                    <table class="table data-table">
                         <thead>
                             <tr>
                                 <th>Company Name</th>
@@ -47,7 +56,7 @@
                                         <div class="cell-sub">${supplier.email}</div>
                                     </td>
                                     <td>${supplier.phone}</td>
-                                    <td>
+                                    <td data-status="${supplier.status}">
                                         <c:choose>
                                             <c:when test="${supplier.status == 'Active'}">
                                                 <span class="badge badge-active">
