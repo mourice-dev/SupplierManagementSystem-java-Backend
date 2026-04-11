@@ -82,6 +82,12 @@ CREATE TABLE IF NOT EXISTS notifications (
     FOREIGN KEY (request_id) REFERENCES procurement_requests(id) ON DELETE SET NULL
 );
 
+-- Indexes for Performance Optimization
+CREATE INDEX idx_procurement_requests_status ON procurement_requests(status);
+CREATE INDEX idx_purchase_orders_status ON purchase_orders(status);
+CREATE INDEX idx_payments_status ON payments(status);
+CREATE INDEX idx_notifications_unread ON notifications(is_read, created_at DESC);
+
 -- Dashboard View (Optional, provides a simple query for stats if not handled purely via DAOs)
 CREATE OR REPLACE VIEW dashboard_stats AS
 SELECT 
