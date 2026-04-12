@@ -94,4 +94,4 @@ SELECT
     (SELECT COUNT(*) FROM suppliers) AS total_suppliers,
     (SELECT COUNT(*) FROM procurement_requests WHERE status = 'Pending') AS pending_requests,
     (SELECT COUNT(*) FROM purchase_orders) AS total_orders,
-    (SELECT SUM(amount) FROM payments WHERE status = 'Completed') AS total_revenue;
+    (SELECT COALESCE(SUM(amount), 0) FROM payments WHERE status = 'Completed') AS total_revenue;
