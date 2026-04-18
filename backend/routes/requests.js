@@ -40,8 +40,9 @@ router.post('/:id/approve', async (req, res) => {
     if (!supplier_id) {
         return res.status(400).json({ message: 'Supplier ID is required to approve.' });
     }
-    const conn = await db.getConnection();
+    let conn;
     try {
+        conn = await db.getConnection();
         await conn.beginTransaction();
 
         // Fetch the request
@@ -77,29 +78,40 @@ router.post('/:id/approve', async (req, res) => {
         await conn.commit();
         res.json({ message: 'Request approved and purchase order created.', order_id: order.insertId });
     } catch (err) {
-        await conn.rollback();
+        if (conn) await conn.rollback();
         res.status(500).json({ error: err.message });
     } finally {
-        conn.release();
+        if (conn) conn.release();
     }
 });
 
 // POST /api/requests/:id/reject — Reject a request
 router.post('/:id/reject', async (req, res) => {
+    let conn;
     try {
-        const [[request]] = await db.query('SELECT item_name FROM procurement_requests WHERE id = ?', [req.params.id]);
-        if (!request) return res.status(404).json({ message: 'Request not found.' });
+        conn = await db.getConnection();
+        await conn.beginTransaction();
 
-        await db.query("UPDATE procurement_requests SET status = 'Rejected' WHERE id = ?", [req.params.id]);
+        const [[request]] = await conn.query('SELECT item_name FROM procurement_requests WHERE id = ?', [req.params.id]);
+        if (!request) {
+            await conn.rollback();
+            return res.status(404).json({ message: 'Request not found.' });
+        }
 
-        await db.query(
+        await conn.query("UPDATE procurement_requests SET status = 'Rejected' WHERE id = ?", [req.params.id]);
+
+        await conn.query(
             "INSERT INTO notifications (title, message, type, request_id) VALUES (?, ?, 'error', ?)",
             ['Request Rejected', `Request for "${request.item_name}" has been rejected.`, req.params.id]
         );
 
+        await conn.commit();
         res.json({ message: 'Request rejected.' });
     } catch (err) {
+        if (conn) await conn.rollback();
         res.status(500).json({ error: err.message });
+    } finally {
+        if (conn) conn.release();
     }
 });
 

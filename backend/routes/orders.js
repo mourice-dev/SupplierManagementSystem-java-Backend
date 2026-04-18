@@ -22,8 +22,9 @@ router.get('/', async (req, res) => {
 
 // POST /api/orders/:id/complete — Mark order as complete + auto-create payment
 router.post('/:id/complete', async (req, res) => {
-    const conn = await db.getConnection();
+    let conn;
     try {
+        conn = await db.getConnection();
         await conn.beginTransaction();
 
         const [[order]] = await conn.query('SELECT * FROM purchase_orders WHERE id = ?', [req.params.id]);
@@ -47,10 +48,10 @@ router.post('/:id/complete', async (req, res) => {
             payment_id: payment.insertId
         });
     } catch (err) {
-        await conn.rollback();
+        if (conn) await conn.rollback();
         res.status(500).json({ error: err.message });
     } finally {
-        conn.release();
+        if (conn) conn.release();
     }
 });
 
