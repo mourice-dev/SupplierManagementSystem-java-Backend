@@ -33,10 +33,13 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
     const { name, contact_email, phone, address } = req.body;
     try {
-        await db.query(
+        const [result] = await db.query(
             'UPDATE suppliers SET name = ?, contact_email = ?, phone = ?, address = ? WHERE id = ?',
             [name, contact_email, phone || null, address || null, req.params.id]
         );
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: 'Supplier not found.' });
+        }
         res.json({ message: 'Supplier updated successfully.' });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -46,7 +49,10 @@ router.put('/:id', async (req, res) => {
 // DELETE /api/suppliers/:id — Delete a supplier
 router.delete('/:id', async (req, res) => {
     try {
-        await db.query('DELETE FROM suppliers WHERE id = ?', [req.params.id]);
+        const [result] = await db.query('DELETE FROM suppliers WHERE id = ?', [req.params.id]);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: 'Supplier not found.' });
+        }
         res.json({ message: 'Supplier deleted successfully.' });
     } catch (err) {
         res.status(500).json({ error: err.message });

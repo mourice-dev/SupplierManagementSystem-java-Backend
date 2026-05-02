@@ -23,10 +23,10 @@ router.get('/', async (req, res) => {
 // POST /api/payments/:id/complete — Mark payment as Completed
 router.post('/:id/complete', async (req, res) => {
     try {
-        const [[payment]] = await db.query('SELECT id FROM payments WHERE id = ?', [req.params.id]);
-        if (!payment) return res.status(404).json({ message: 'Payment not found.' });
-
-        await db.query("UPDATE payments SET status = 'Completed' WHERE id = ?", [req.params.id]);
+        const [result] = await db.query("UPDATE payments SET status = 'Completed' WHERE id = ?", [req.params.id]);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: 'Payment not found.' });
+        }
         res.json({ message: 'Payment marked as completed.' });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -36,7 +36,10 @@ router.post('/:id/complete', async (req, res) => {
 // POST /api/payments/:id/fail — Mark payment as Failed
 router.post('/:id/fail', async (req, res) => {
     try {
-        await db.query("UPDATE payments SET status = 'Failed' WHERE id = ?", [req.params.id]);
+        const [result] = await db.query("UPDATE payments SET status = 'Failed' WHERE id = ?", [req.params.id]);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: 'Payment not found.' });
+        }
         res.json({ message: 'Payment marked as failed.' });
     } catch (err) {
         res.status(500).json({ error: err.message });
