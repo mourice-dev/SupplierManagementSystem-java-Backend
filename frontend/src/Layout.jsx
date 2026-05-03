@@ -12,7 +12,15 @@ const Layout = () => {
     const [pageTitle, setPageTitle] = useState('Dashboard');
 
     useEffect(() => {
-        fetch(`${API}/notifications`).then(r => r.json()).then(setNotifications).catch(() => setNotifications([]));
+        const fetchNotifications = () => {
+            fetch(`${API}/notifications`)
+                .then(r => r.json())
+                .then(setNotifications)
+                .catch(() => setNotifications([]));
+        };
+        fetchNotifications();
+        const intervalId = setInterval(fetchNotifications, 30000);
+        return () => clearInterval(intervalId);
     }, []);
 
     useEffect(() => {
