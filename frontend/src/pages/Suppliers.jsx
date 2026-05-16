@@ -11,7 +11,15 @@ const Suppliers = () => {
     const [editing, setEditing] = useState(null);
     const [form, setForm] = useState(EMPTY_SUPPLIER);
     const [search, setSearch] = useState('');
+    const [debouncedSearch, setDebouncedSearch] = useState('');
     const [alert, setAlert] = useState(null);
+
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 300);
+        return () => clearTimeout(handler);
+    }, [search]);
 
     const fetchSuppliers = () => {
         setLoading(true);
@@ -53,8 +61,8 @@ const Suppliers = () => {
     };
 
     const filtered = suppliers.filter(s =>
-        s.name?.toLowerCase().includes(search.toLowerCase()) ||
-        s.contact_email?.toLowerCase().includes(search.toLowerCase())
+        s.name?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        s.contact_email?.toLowerCase().includes(debouncedSearch.toLowerCase())
     );
 
     return (
